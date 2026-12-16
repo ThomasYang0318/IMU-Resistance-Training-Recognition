@@ -1,0 +1,85 @@
+{
+  "source_commit": "aeba68e899ed01f00cb137bba60cf69537f6de03",
+  "input_files": [
+    "input_rep_level_7subject_features.csv",
+    "rep_rpe_rotation_predictions.csv",
+    "M4_add_one__kg_rpe_1to10_confusion_matrix.csv"
+  ],
+  "groups": "sorted folder",
+  "alpha_grid": [
+    0.01,
+    0.1,
+    1.0,
+    10.0,
+    100.0
+  ],
+  "selection": "minimum validation MAE, first within 1e-12, no refit",
+  "exercise": "one-hot in all models",
+  "numeric": {
+    "archive_fraction": [
+      "set_index_numeric",
+      "rep_progress",
+      "cumulative_tut_sec"
+    ],
+    "archive_fraction_load": [
+      "set_index_numeric",
+      "rep_progress",
+      "cumulative_tut_sec",
+      "kg"
+    ],
+    "no_progress_load": [
+      "set_index_numeric",
+      "cumulative_tut_sec",
+      "kg"
+    ],
+    "count": [
+      "set_index_numeric",
+      "rep_order",
+      "cumulative_tut_sec"
+    ],
+    "count_load": [
+      "set_index_numeric",
+      "rep_order",
+      "cumulative_tut_sec",
+      "kg"
+    ],
+    "count_load_imu": [
+      "set_index_numeric",
+      "rep_order",
+      "cumulative_tut_sec",
+      "kg",
+      "acc_mag_std",
+      "acc_mag_range",
+      "acc_mag_diff_rms",
+      "gyro_mag_std",
+      "gyro_mag_range",
+      "gyro_mag_diff_rms"
+    ],
+    "count_load_no_tut": [
+      "set_index_numeric",
+      "rep_order",
+      "kg"
+    ],
+    "count_load_no_tut_imu": [
+      "set_index_numeric",
+      "rep_order",
+      "kg",
+      "acc_mag_std",
+      "acc_mag_range",
+      "acc_mag_diff_rms",
+      "gyro_mag_std",
+      "gyro_mag_range",
+      "gyro_mag_diff_rms"
+    ]
+  },
+  "model": "StandardScaler + Ridge",
+  "split": "cyclic 5 train, 1 validation (next), 1 test",
+  "missing": "no missing cells in scope",
+  "versions": {
+    "python": "3.12.16",
+    "pandas": "2.2.3",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "scikit_learn": "1.8.0"
+  }
+}

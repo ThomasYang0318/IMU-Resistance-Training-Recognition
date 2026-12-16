@@ -1,8 +1,16 @@
 # Fatigue / RPE / VO2 Results Index
 
-最後更新：2026-05-17
+最後更新：2026-12-16
 
 本 root 保存 fatigue、RPE/Borg 與 VO2 融合相關的正式新實驗。歷史保留結果仍在 `artifacts_rep_classification/`，新 formal experiment 從此 root 遞增。
+
+## 032_rpe_progress_audit
+
+- 問題與輸入　以 023 原有的 7 組、1,945 筆評分檢查使用整組最終次數的影響。
+- 方法　固定 5 組訓練、1 組驗證、1 組測試，輪替 7 次。比較 Ridge 的 8 種特徵組合，同時排除重複鍵的兩列做敏感度分析。
+- 重跑　`python tools/audit_rpe_progress.py --output-dir artifacts/scratch/replay_032`，請指定新目錄。
+- 結果　重現 023 加入負重的 MAE 1.1710。改用目前次序為 1.1958，再移除累積動作時間為 1.1459。最後一項僅 2 組改善，尚未驗證線上系統。
+- [實驗報告](../../docs/tasks/032_rpe_progress_audit_report.md) · [彙總指標](032_rpe_progress_audit/metrics/overall.csv) · [設定](032_rpe_progress_audit/run_config.yaml) · [摘要](032_rpe_progress_audit/summary.json)
 
 ## 001_gt_phase_imu_vo2_rpe_framework_eval
 

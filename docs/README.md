@@ -1,6 +1,6 @@
 # 文件索引
 
-最後更新：2026-05-17
+最後更新：2026-12-16
 
 本目錄只放專題說明、實驗紀錄、結果解讀與規範文件。根目錄的三份文件維持固定職責：
 
@@ -67,6 +67,7 @@ docs/tasks/<task_id>_<short_slug>_report.md
 - `tasks/008_feature_association_evidence_table_report.md`：整理 cumulative TUT、set order、lowdim IMU trend 與 delayed VO2 對 Borg/RPE 的 feature-level 與 group-level association evidence。
 - `tasks/009_controlled_one_feature_ablation_report.md`：在控制 exercise 與 within-exercise progression 後，每次只加入一個 candidate feature，檢查單一 IMU/VO2 特徵是否仍有額外增益。
 - `tasks/010_module_necessity_single_feature_ranking_report.md`：開放式比較單一特徵 ranking，並用模組階梯檢查動作切分、cumulative TUT、IMU trend 與 VO2 的必要性。
+- [032 · 逐次 RPE 進度特徵核對](tasks/032_rpe_progress_audit_report.md) 比較已完成次序與最終組長，附相同切分的負重及 IMU 分析。
 
 ## 文件撰寫規則
 

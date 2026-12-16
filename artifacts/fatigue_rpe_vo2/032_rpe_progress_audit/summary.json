@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "032",
+  "domain": "fatigue_rpe_vo2",
+  "name": "rpe_progress_audit",
+  "created_at": "2026-12-16",
+  "status": "formal",
+  "task": "rep-level RPE regression",
+  "question": "Does removing the realized set-size denominator alter held-out MAE in 023?",
+  "input_data": [
+    "artifacts/fatigue_rpe_vo2/023_rep_level_rpe_subject_rotation_20260520/input_rep_level_7subject_features.csv"
+  ],
+  "input_artifacts": [
+    "artifacts/fatigue_rpe_vo2/023_rep_level_rpe_subject_rotation_20260520"
+  ],
+  "output_dir": "artifacts/fatigue_rpe_vo2/032_rpe_progress_audit",
+  "command": "python tools/audit_rpe_progress.py --output-dir artifacts/fatigue_rpe_vo2/032_rpe_progress_audit",
+  "git_commit": "dirty-worktree",
+  "source_commit": "aeba68e899ed01f00cb137bba60cf69537f6de03",
+  "split": "cyclic 5 train, 1 validation (next), 1 test",
+  "primary_metrics": {
+    "reference_mae": 1.1709916815310006,
+    "count_load_mae": 1.1958155294029689,
+    "delta_mae": 0.02482384787196823,
+    "reference_predictions_checked": 1945,
+    "reference_abs_tol": 1e-08,
+    "reference_confusion_cells_checked": 100,
+    "ambiguous_rows": 2
+  },
+  "key_files": {
+    "overall_metrics": "metrics/overall.csv",
+    "config": "run_config.yaml",
+    "manifest": "manifest.csv"
+  },
+  "notes": "Script added to source_commit. Canonical paths and date describe the recorded run. Retrospective archive analysis only. No PPG, real-time test or participant linkage."
+}
